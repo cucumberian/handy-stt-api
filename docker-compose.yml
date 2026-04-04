@@ -1,0 +1,21 @@
+services:
+  stt-api:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./models:/data/models
+    env_file:
+      - .env
+    environment:
+      - ORT_LIB_LOCATION=/opt/onnxruntime/lib
+      - LD_LIBRARY_PATH=/opt/onnxruntime/lib
+      - ORT_PREFER_DYNAMIC_LINK=1
+    command: ["--model", "parakeet-tdt-0.6b-v3", "--host", "0.0.0.0", "--port", "3000", "--models-dir", "/data/models"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "-H", "X-API-Key: ${API_KEY}", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped

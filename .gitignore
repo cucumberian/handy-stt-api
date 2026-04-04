@@ -1,0 +1,10 @@
+/target
+.env
+models/
+*.ogg
+*.mp3
+*.wav
+*.flac
+*.aac
+*.m4a
+*.opus
